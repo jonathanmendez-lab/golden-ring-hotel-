@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Golden Ring Hotel - Front Desk Operations</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            overflow: auto;
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 1280px;
+            min-height: 820px;
+            overflow: visible;
+            margin: 0 auto;
+            background: #000;
+        }
+        
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("https://page.gensparksite.com/slides_images/4c8812eb429a367c7fbddf157924755a.webp");
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.65);
+            z-index: 1;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+        
+        .content-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1280px;
+            height: 720px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hotel-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 100px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+        
+        .hotel-tagline {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .location-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+        
+        .location-icon {
+            font-size: 28px;
+            color: #ffd700;
+        }
+        
+        .location-text {
+            font-size: 24px;
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .presentation-details {
+            background: rgba(245, 245, 245, 0.92);
+            padding: 30px 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 800px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: left;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .detail-icon {
+            width: 45px;
+            height: 45px;
+            background: #007bff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .detail-content {
+            flex: 1;
+        }
+        
+        .detail-label {
+            font-size: 13px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .date-badge {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 20;
+        }
+        
+        .date-text {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .login-panel {
+            position: absolute;
+            top: 120px;
+            right: 40px;
+            width: 300px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .login-panel .login-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .login-panel .admin-badge {
+            font-size: 11px;
+            background: #28a745;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .login-panel .login-status {
+            font-size: 12px;
+            color: #495057;
+            background: #f8f9fa;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 12px;
+        }
+
+        .login-panel input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 10px;
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+
+        .login-panel input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+        }
+
+        .login-panel .login-submit {
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .login-panel .login-submit:hover {
+            background: #0056d3;
+        }
+
+        .login-panel .login-submit.secondary {
+            background: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .login-panel .login-submit.secondary:hover {
+            background: #5a6268;
+        }
+
+        .linked-accounts {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .linked-accounts-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .account-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .account-email {
+            flex: 1;
+            color: #2c3e50;
+            word-break: break-all;
+        }
+
+        .account-badge {
+            font-size: 10px;
+            background: #28a745;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .account-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .account-remove:hover {
+            background: #c82333;
+        }
+        
+        .presenter-info {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 20;
+        }
+        
+        .presenter-name {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .presenter-role {
+            font-size: 14px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .inline-date {
+            margin-top: 35px;
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 123, 255, 1);
+        }
+        
+        .prev-btn.disabled {
+            background: rgba(128, 128, 128, 0.5);
+            pointer-events: none;
+        }
+        
+        .google-login-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ea4335;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+        
+        .google-login-btn:hover {
+            background: #d33b2c;
+        }
+        
+        .google-login-btn.logged-in {
+            background: #28a745;
+        }
+        
+        .google-login-btn.logged-in:hover {
+            background: #218838;
+        }
+        
+        /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+        @media (max-width: 1280px) {
+            .slide-container {
+                width: 100%;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-container {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+            }
+            
+            .content-wrapper {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                padding: 20px 10px;
+            }
+            
+            .hotel-name {
+                font-size: 32px !important;
+            }
+            
+            .hotel-tagline {
+                font-size: 14px !important;
+            }
+            
+            .navigation {
+                position: fixed !important;
+                bottom: 10px !important;
+                gap: 10px !important;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+            
+            .login-panel {
+                position: fixed !important;
+                bottom: 80px !important;
+                right: 10px !important;
+                left: auto !important;
+                top: auto !important;
+                width: 85% !important;
+                max-width: 280px !important;
+            }
+            
+            .date-badge {
+                position: fixed !important;
+                top: 10px !important;
+                right: 10px !important;
+                left: auto !important;
+            }
+            
+            .presenter-info {
+                position: fixed !important;
+                bottom: 150px !important;
+                left: 10px !important;
+                right: auto !important;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .google-login-btn {
+                position: fixed !important;
+                top: 10px !important;
+                right: 10px !important;
+                padding: 10px 15px !important;
+                font-size: 12px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="background-image"></div>
+<div class="overlay"></div>
+<div class="content-wrapper">
+<div class="hotel-name">Golden Ring Hotel</div>
+<div class="hotel-tagline">Boutique Beach Resort in Placencia, Belize</div>
+<div class="location-info">
+<i class="fas fa-map-marker-alt location-icon"></i>
+<span class="location-text">Placencia Village, Stann Creek District, Belize</span>
+</div>
+<div class="presentation-details">
+<div class="details-grid">
+<div class="detail-item">
+<div class="detail-icon">
+<i class="fas fa-bed"></i>
+</div>
+<div class="detail-content">
+<div class="detail-label">Rooms</div>
+<div class="detail-value">24 rooms</div>
+</div>
+</div>
+<div class="detail-item">
+<div class="detail-icon">
+<i class="fas fa-users"></i>
+</div>
+<div class="detail-content">
+<div class="detail-label">Target</div>
+<div class="detail-value">Families, Tourists</div>
+</div>
+</div>
+<div class="detail-item">
+<div class="detail-icon">
+<i class="fas fa-star"></i>
+</div>
+<div class="detail-content">
+<div class="detail-label">Type</div>
+<div class="detail-value">Boutique Resort</div>
+</div>
+</div>
+</div>
+</div>
+<div class="inline-date">
+<i class="fas fa-calendar-alt"></i>
+                Presentation Date: 20-24 April 2026
+            </div>
+</div>
+<div class="date-badge">
+<div class="date-text">
+<i class="fas fa-calendar" style="margin-right: 8px; color: #007bff;"></i>
+                April 2026
+            </div>
+</div>
+<div class="google-login-btn" id="googleLoginBtn">
+    <i class="fab fa-google"></i> Iniciar con Google
+</div>
+<div class="presenter-info">
+<div class="presenter-name">Front Desk Operations</div>
+<div class="presenter-role">Hotel Management Project</div>
+</div>
+</div>
+
+<div class="navigation">
+    <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="#" class="nav-btn prev-btn disabled"><i class="fas fa-chevron-left"></i> Previous</a>
+    <a href="Untitled-2.html" class="nav-btn next-btn"><i class="fas fa-chevron-right"></i> Next</a>
+</div>
+<script>
+    // Google OAuth 2.0 Configuration
+    const GOOGLE_CLIENT_ID = '102417528500-13amc0qllu8jh0jgvi8npufb26u5jbvo.apps.googleusercontent.com';
+    const GOOGLE_SCOPES = 'profile email';
+    const STORAGE_KEY = 'linkedGoogleAccounts';
+    const ADMIN_EMAIL = 'jonathanmendez@ggtech.edu.bz';
+    
+    (function () {
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+
+        function getLinkedAccounts() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveLinkedAccounts(accounts) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+        }
+
+        function getCurrentUser() {
+            const stored = localStorage.getItem('currentGoogleUser');
+            return stored ? JSON.parse(stored) : null;
+        }
+
+        function setCurrentUser(user) {
+            localStorage.setItem('currentGoogleUser', JSON.stringify(user));
+        }
+
+        function updateLoginButton() {
+            const currentUser = getCurrentUser();
+            
+            if (currentUser) {
+                googleLoginBtn.innerHTML = '<i class="fas fa-user"></i> ' + currentUser.name;
+                googleLoginBtn.classList.add('logged-in');
+                
+                // Agregar funcionalidad de logout al hacer click cuando está logueado
+                googleLoginBtn.onclick = function() {
+                    if (confirm('¿Cerrar sesión?')) {
+                        localStorage.removeItem('currentGoogleUser');
+                        updateLoginButton();
+                    }
+                };
+            } else {
+                googleLoginBtn.innerHTML = '<i class="fab fa-google"></i> Iniciar con Google';
+                googleLoginBtn.classList.remove('logged-in');
+                
+                googleLoginBtn.onclick = function() {
+                    // Simular popup de Google
+                    const googleAuthWindow = window.open(
+                        `https://accounts.google.com/signin?client_id=${GOOGLE_CLIENT_ID}&scope=${GOOGLE_SCOPES}`,
+                        'googleAuth',
+                        'width=600,height=700'
+                    );
+
+                    // Simulación: después de 2 segundos, cerrar ventana y autenticar
+                    setTimeout(function () {
+                        // Cerrar la ventana de Google automáticamente
+                        if (googleAuthWindow && !googleAuthWindow.closed) {
+                            googleAuthWindow.close();
+                        }
+
+                        // En una aplicación real, Google enviaría el token
+                        // Para esta demo, simulamos un usuario autenticado
+                        const mockUser = {
+                            name: 'Usuario Google',
+                            email: 'usuario@gmail.com',
+                            picture: 'https://via.placeholder.com/40'
+                        };
+
+                        // Aquí iría la validación real con Google OAuth
+                        // Simulamos que el usuario confirmó el acceso
+                        setCurrentUser(mockUser);
+                        const accounts = getLinkedAccounts();
+                        if (!accounts.includes(mockUser.email)) {
+                            accounts.push(mockUser.email);
+                            saveLinkedAccounts(accounts);
+                        }
+                        updateLoginButton();
+                        
+                        // Mostrar mensaje de éxito
+                        alert('¡Sesión iniciada exitosamente con Google!');
+                    }, 2000);
+                };
+            }
+        }
+
+        // Inicializar
+        updateLoginButton();
+    })();
+</script>
+</body>
+</html>

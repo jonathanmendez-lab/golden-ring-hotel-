@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Front Desk Organizational Chart</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Montserrat', sans-serif;
+        background-color: #f8f9fa;
+        overflow: auto;
+    }
+    
+    .slide-container {
+        position: relative;
+        width: 1280px;
+        min-height: 820px;
+        overflow: visible;
+        margin: 0 auto;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+    }
+    
+    .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+        z-index: 10;
+    }
+    
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .hotel-logo {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+    }
+    
+    .hotel-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+    
+    .hotel-subtitle {
+        font-size: 14px;
+        color: #7f8c8d;
+        margin: 0;
+    }
+    
+    .page-title {
+        position: absolute;
+        top: 100px;
+        left: 0;
+        width: 1280px;
+        font-family: 'Playfair Display', serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: #2c3e50;
+        text-align: center;
+        z-index: 5;
+    }
+    
+    .org-chart-container {
+        position: absolute;
+        top: 170px;
+        left: 40px;
+        width: 1200px;
+        height: 510px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 5;
+    }
+    
+    .chart-level {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 20px;
+        width: 100%;
+    }
+    
+    .org-box {
+        background: white;
+        border-radius: 12px;
+        padding: 18px 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 2px solid #e0e0e0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    .org-box.manager { border-left: 6px solid #007bff; }
+    .org-box.assistant { border-left: 6px solid #28a745; }
+    .org-box.staff { border-left: 6px solid #ffc107; }
+    
+    .org-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .org-role {
+        font-size: 14px;
+        color: #7f8c8d;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+    
+    .org-description {
+        font-size: 12px;
+        color: #4a5568;
+        line-height: 1.4;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #eee;
+        flex-grow: 1;
+    }
+    
+    .connector-line {
+        width: 2px;
+        height: 25px;
+        background: #007bff;
+        margin: 0 auto;
+    }
+    
+    .role-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 12px;
+        align-self: center;
+    }
+    
+    .role-badge.primary { background: rgba(0, 123, 255, 0.1); color: #007bff; }
+    .role-badge.secondary { background: rgba(40, 167, 69, 0.1); color: #28a745; }
+    .role-badge.tertiary { background: rgba(255, 193, 7, 0.1); color: #b08800; }
+    
+    .navigation {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        z-index: 1000;
+    }
+    
+    .nav-btn {
+        background: rgba(0, 123, 255, 0.9);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.3s;
+    }
+    
+    .nav-btn:hover {
+        background: rgba(0, 123, 255, 1);
+    }
+    
+    .prev-btn.disabled {
+        background: rgba(128, 128, 128, 0.5);
+        pointer-events: none;
+    }
+    
+    /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+    @media (max-width: 1280px) {
+        .slide-container {
+            width: 100%;
+            margin: 0;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .slide-container {
+            width: 100%;
+            min-height: auto;
+            margin: 0;
+        }
+        
+        .header {
+            padding: 0 15px !important;
+            height: auto !important;
+        }
+        
+        .page-title {
+            font-size: 28px !important;
+        }
+        
+        .navigation {
+            position: fixed !important;
+            bottom: 10px !important;
+            gap: 10px !important;
+        }
+        
+        .nav-btn {
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+        }
+        
+        .operations-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header">
+<div class="header-left">
+<div class="hotel-logo">
+<i class="fas fa-hotel"></i>
+</div>
+<div class="header-text">
+<div class="hotel-name">Golden Ring Hotel</div>
+<div class="hotel-subtitle">Front Desk Operations</div>
+</div>
+</div>
+<div style="margin-left: auto; font-size: 14px; color: #7f8c8d; font-weight: 500;">
+<i class="fas fa-calendar-alt" style="margin-right: 5px;"></i>
+            April 20-24, 2026
+        </div>
+</div>
+<div class="page-title">Front Desk Organizational Chart</div>
+<div class="org-chart-container">
+<!-- Level 1 -->
+<div class="chart-level">
+<div class="org-box manager" style="width: 450px; height: 140px;">
+<div>
+<div class="org-title">
+<i class="fas fa-user-tie" style="color: #007bff;"></i>
+                        Front Office Manager
+                    </div>
+<div class="org-role">Department Head</div>
+</div>
+<div class="org-description">
+                    Supervises entire front office operations, ensures guest satisfaction, manages staff, and handles major operational issues
+                </div>
+<span class="role-badge primary">Primary Contact</span>
+</div>
+</div>
+<div class="connector-line"></div>
+<!-- Level 2 -->
+<div class="chart-level">
+<div class="org-box assistant" style="width: 400px; height: 130px;">
+<div>
+<div class="org-title">
+<i class="fas fa-user-friends" style="color: #28a745;"></i>
+                        Assistant Front Office Manager
+                    </div>
+<div class="org-role">Operations Manager</div>
+</div>
+<div class="org-description">
+                    Supports manager, oversees daily shifts, ensures smooth communication between departments
+                </div>
+<span class="role-badge secondary">Operations</span>
+</div>
+</div>
+<div class="connector-line"></div>
+<!-- Level 3 -->
+<div class="chart-level">
+<!-- Front Desk Agent -->
+<div class="org-box staff" style="width: 285px; height: 155px;">
+<div>
+<div class="org-title">
+<i class="fas fa-desktop" style="color: #ffc107;"></i>
+                        Front Desk Agent
+                    </div>
+<div class="org-role">Guest Services</div>
+</div>
+<div class="org-description">
+                    Handles check-in, check-out, room assignments, guest questions
+                </div>
+<span class="role-badge tertiary">Primary</span>
+</div>
+<!-- Concierge -->
+<div class="org-box staff" style="width: 285px; height: 155px;">
+<div>
+<div class="org-title">
+<i class="fas fa-concierge-bell" style="color: #ffc107;"></i>
+                        Concierge
+                    </div>
+<div class="org-role">Guest Experience</div>
+</div>
+<div class="org-description">
+                    Provides information about local attractions, tours, and special requests
+                </div>
+<span class="role-badge tertiary">Experience</span>
+</div>
+<!-- Bell Staff -->
+<div class="org-box staff" style="width: 285px; height: 155px;">
+<div>
+<div class="org-title">
+<i class="fas fa-bell" style="color: #ffc107;"></i>
+                        Bell Staff
+                    </div>
+<div class="org-role">Luggage Services</div>
+</div>
+<div class="org-description">
+                    Assists guests with luggage, escorts them to rooms
+                </div>
+<span class="role-badge tertiary">Support</span>
+</div>
+<!-- Reservations Clerk -->
+<div class="org-box staff" style="width: 285px; height: 155px;">
+<div>
+<div class="org-title">
+<i class="fas fa-calendar-check" style="color: #ffc107;"></i>
+                        Reservations Clerk
+                    </div>
+<div class="org-role">Booking Management</div>
+</div>
+<div class="org-description">
+                    Manages reservations, room inventory, and booking system
+                </div>
+<span class="role-badge tertiary">Booking</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="navigation">
+    <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="Untitled-3.html" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+    <a href="Untitled-5.html" class="nav-btn next-btn"><i class="fas fa-chevron-right"></i> Next</a>
+</div>
+</body>
+</html>

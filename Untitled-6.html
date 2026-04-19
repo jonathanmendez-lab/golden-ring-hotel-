@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Key Procedures Summary</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Montserrat', sans-serif;
+        background-color: #f8f9fa;
+        overflow: auto;
+    }
+    
+    .slide-container {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: visible;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+    }
+    
+    .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+        z-index: 10;
+    }
+    
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .hotel-logo {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+    }
+    
+    .hotel-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+    
+    .hotel-subtitle {
+        font-size: 14px;
+        color: #7f8c8d;
+        margin: 0;
+    }
+    
+    .page-title {
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 1280px;
+        font-family: 'Playfair Display', serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: #2c3e50;
+        text-align: center;
+        z-index: 5;
+    }
+    
+    .subtitle {
+        position: absolute;
+        top: 145px;
+        left: 0;
+        width: 1280px;
+        text-align: center;
+        font-size: 18px;
+        color: #7f8c8d;
+        z-index: 5;
+    }
+    
+    .cards-container {
+        position: absolute;
+        top: 190px;
+        left: 40px;
+        width: 1200px;
+        height: 500px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 25px;
+        z-index: 5;
+    }
+    
+    .procedure-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #007bff;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(0, 123, 255, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #007bff;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+    
+    .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+        flex: 1;
+    }
+    
+    .steps-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+        color: #4a5568;
+        line-height: 1.4;
+    }
+    
+    .step-number {
+        width: 24px;
+        height: 24px;
+        background: rgba(0, 123, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #007bff;
+        font-size: 12px;
+        font-weight: 600;
+        flex-shrink: 0;
+        margin-top: -1px;
+    }
+    
+    .step-text {
+        flex: 1;
+    }
+    
+    .card-footer {
+        margin-top: 15px;
+        padding-top: 12px;
+        border-top: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .time-estimate {
+        font-size: 13px;
+        color: #7f8c8d;
+    }
+    
+    .priority-tag {
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 10px;
+        font-weight: 500;
+    }
+    
+    .priority-high {
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+    }
+    
+    .priority-medium {
+        background: rgba(255, 193, 7, 0.1);
+        color: #856404;
+    }
+    
+    .priority-low {
+        background: rgba(40, 167, 69, 0.1);
+        color: #155724;
+    }
+    
+    .navigation {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        z-index: 1000;
+    }
+    
+    .nav-btn {
+        background: rgba(0, 123, 255, 0.9);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.3s;
+    }
+    
+    .nav-btn:hover {
+        background: rgba(0, 123, 255, 1);
+    }
+    
+    .prev-btn.disabled {
+        background: rgba(128, 128, 128, 0.5);
+        pointer-events: none;
+    }
+    
+    /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+    @media (max-width: 1280px) {
+        .slide-container {
+            width: 100%;
+            margin: 0;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .slide-container {
+            width: 100%;
+            min-height: auto;
+            margin: 0;
+        }
+        
+        .header {
+            padding: 0 15px !important;
+            height: auto !important;
+        }
+        
+        .page-title {
+            font-size: 28px !important;
+        }
+        
+        .navigation {
+            position: fixed !important;
+            bottom: 10px !important;
+            gap: 10px !important;
+        }
+        
+        .nav-btn {
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+        }
+        
+        .service-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="header">
+<div class="header-left">
+<div class="hotel-logo">
+<i class="fas fa-hotel"></i>
+</div>
+<div class="header-text">
+<div class="hotel-name">Golden Ring Hotel</div>
+<div class="hotel-subtitle">Front Desk Operations</div>
+</div>
+</div>
+<div style="margin-left: auto; font-size: 14px; color: #7f8c8d; font-weight: 500;">
+<i class="fas fa-calendar-alt" style="margin-right: 5px;"></i>
+            April 20-24, 2026
+        </div>
+</div>
+<div class="page-title">Key Front Desk Procedures</div>
+<div class="subtitle">5 essential processes for smooth guest experience</div>
+<div class="cards-container">
+<!-- Card 1: Guest Check-In -->
+<div class="procedure-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-sign-in-alt"></i>
+</div>
+<div class="card-title">Guest Check-In</div>
+</div>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-number">1</div>
+<div class="step-text">Greet guest warmly and confirm reservation details</div>
+</div>
+<div class="step-item">
+<div class="step-number">2</div>
+<div class="step-text">Request ID/passport and verify booking information</div>
+</div>
+<div class="step-item">
+<div class="step-number">3</div>
+<div class="step-text">Complete registration form and process payment</div>
+</div>
+<div class="step-item">
+<div class="step-number">4</div>
+<div class="step-text">Explain hotel facilities, Wi-Fi, and safety info</div>
+</div>
+</div>
+<div class="card-footer">
+<div class="time-estimate"><i class="fas fa-clock"></i> 5-7 minutes</div>
+<div class="priority-tag priority-high">High Priority</div>
+</div>
+</div>
+<!-- Card 2: Guest Check-Out -->
+<div class="procedure-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-sign-out-alt"></i>
+</div>
+<div class="card-title">Guest Check-Out</div>
+</div>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-number">1</div>
+<div class="step-text">Verify room number and check account balance</div>
+</div>
+<div class="step-item">
+<div class="step-number">2</div>
+<div class="step-text">Review additional charges and present final bill</div>
+</div>
+<div class="step-item">
+<div class="step-number">3</div>
+<div class="step-text">Process payment and collect room key</div>
+</div>
+<div class="step-item">
+<div class="step-number">4</div>
+<div class="step-text">Thank guest and request feedback</div>
+</div>
+</div>
+<div class="card-footer">
+<div class="time-estimate"><i class="fas fa-clock"></i> 3-5 minutes</div>
+<div class="priority-tag priority-medium">Medium Priority</div>
+</div>
+</div>
+<!-- Card 3: Reservations -->
+<div class="procedure-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-calendar-check"></i>
+</div>
+<div class="card-title">Reservations</div>
+</div>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-number">1</div>
+<div class="step-text">Gather guest info, dates, room preference</div>
+</div>
+<div class="step-item">
+<div class="step-number">2</div>
+<div class="step-text">Check availability and confirm booking</div>
+</div>
+<div class="step-item">
+<div class="step-number">3</div>
+<div class="step-text">Send confirmation with details and policies</div>
+</div>
+<div class="step-item">
+<div class="step-number">4</div>
+<div class="step-text">Update reservation system</div>
+</div>
+</div>
+<div class="card-footer">
+<div class="time-estimate"><i class="fas fa-clock"></i> 4-6 minutes</div>
+<div class="priority-tag priority-low">Low Priority</div>
+</div>
+</div>
+<!-- Card 4: Guest Complaints -->
+<div class="procedure-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-exclamation-circle"></i>
+</div>
+<div class="card-title">Guest Complaints</div>
+</div>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-number">1</div>
+<div class="step-text">Listen actively and show empathy</div>
+</div>
+<div class="step-item">
+<div class="step-number">2</div>
+<div class="step-text">Apologize and clarify the problem</div>
+</div>
+<div class="step-item">
+<div class="step-number">3</div>
+<div class="step-text">Take immediate action to solve issue</div>
+</div>
+<div class="step-item">
+<div class="step-number">4</div>
+<div class="step-text">Follow up to ensure satisfaction</div>
+</div>
+</div>
+<div class="card-footer">
+<div class="time-estimate"><i class="fas fa-clock"></i> 10-15 minutes</div>
+<div class="priority-tag priority-high">High Priority</div>
+</div>
+</div>
+<!-- Card 5: Lost & Found -->
+<div class="procedure-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-search"></i>
+</div>
+<div class="card-title">Lost &amp; Found</div>
+</div>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-number">1</div>
+<div class="step-text">Report found item to front desk</div>
+</div>
+<div class="step-item">
+<div class="step-number">2</div>
+<div class="step-text">Label with date, location, description</div>
+</div>
+<div class="step-item">
+<div class="step-number">3</div>
+<div class="step-text">Store securely in lost &amp; found area</div>
+</div>
+<div class="step-item">
+<div class="step-number">4</div>
+<div class="step-text">Coordinate with guest for return</div>
+</div>
+</div>
+<div class="card-footer">
+<div class="time-estimate"><i class="fas fa-clock"></i> 5-10 minutes</div>
+<div class="priority-tag priority-medium">Medium Priority</div>
+</div>
+</div>
+<!-- Card 6: Key Procedures -->
+<div class="procedure-card" style="background: linear-gradient(135deg, #007bff, #0056b3); border-left: none; color: white;">
+<div class="card-header">
+<div class="card-icon" style="background: rgba(255,255,255,0.2); color: white;">
+<i class="fas fa-check-circle"></i>
+</div>
+<div class="card-title" style="color: white;">Success Metrics</div>
+</div>
+<div class="steps-list">
+<div class="step-item" style="color: rgba(255,255,255,0.9);">
+<div class="step-number" style="background: rgba(255,255,255,0.2); color: white;">✓</div>
+<div class="step-text">Check-in time &lt; 5 minutes</div>
+</div>
+<div class="step-item" style="color: rgba(255,255,255,0.9);">
+<div class="step-number" style="background: rgba(255,255,255,0.2); color: white;">✓</div>
+<div class="step-text">Guest satisfaction &gt; 90%</div>
+</div>
+<div class="step-item" style="color: rgba(255,255,255,0.9);">
+<div class="step-number" style="background: rgba(255,255,255,0.2); color: white;">✓</div>
+<div class="step-text">Complaint resolution &lt; 24 hours</div>
+</div>
+</div>
+<div class="card-footer" style="border-top: 1px solid rgba(255,255,255,0.2);">
+<div class="time-estimate" style="color: rgba(255,255,255,0.8);">Target: 98% accuracy</div>
+<div style="font-size: 12px; color: white;">Continuous improvement</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="navigation">
+    <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="Untitled-5.html" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+    <a href="Untitled-7.html" class="nav-btn next-btn"><i class="fas fa-chevron-right"></i> Next</a>
+</div>

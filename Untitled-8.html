@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Front Desk Forms Showcase</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            overflow: auto;
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 1280px;
+            min-height: 820px;
+            overflow: visible;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+        }
+        
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1280px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-start;
+            padding: 18px 40px;
+            z-index: 10;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-right {
+            margin-left: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        
+        .header-note {
+            font-size: 14px;
+            color: #7f8c8d;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .google-login-btn {
+            background: #ea4335;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: background 0.3s;
+        }
+        
+        .google-login-btn:hover {
+            background: #d33b2c;
+        }
+        
+        .google-login-btn.logged-in {
+            background: #28a745;
+        }
+        
+        .google-login-btn.logged-in:hover {
+            background: #218838;
+        }
+
+            color: #495057;
+            background: #f8f9fa;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+
+        .submit-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #218838;
+        }
+
+        .login-button-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .hotel-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .hotel-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .hotel-subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin: 0;
+        }
+        
+        .page-title {
+            position: absolute;
+            top: 160px;
+            left: 0;
+            width: 100%;
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            z-index: 5;
+        }
+        
+        .subtitle {
+            position: absolute;
+            top: 220px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 20px;
+            color: #7f8c8d;
+            z-index: 5;
+        }
+        
+        .forms-container {
+            position: absolute;
+            top: 265px;
+            left: 40px;
+            width: 1200px;
+            height: 500px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            z-index: 5;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #007bff;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .form-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 123, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #007bff;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .form-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+            flex: 1;
+            line-height: 1.2;
+        }
+        
+        .form-description {
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            min-height: 65px;
+        }
+        
+        .form-fields {
+            flex: 1;
+            background: rgba(0, 123, 255, 0.03);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .field-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        
+        .field-label {
+            color: #6c757d;
+            font-weight: 500;
+            width: 85px;
+            flex-shrink: 0;
+        }
+        
+        .field-value {
+            color: #ced4da;
+            flex: 1;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .form-footer {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f1f3f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .form-status {
+            font-size: 13px;
+            color: #28a745;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .form-priority {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(0, 123, 255, 0.08);
+            color: #007bff;
+            font-weight: 500;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 123, 255, 1);
+        }
+        
+        .prev-btn.disabled {
+            background: rgba(128, 128, 128, 0.5);
+            pointer-events: none;
+        }
+        
+        /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+        @media (max-width: 1280px) {
+            .slide-container {
+                width: 100%;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-container {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+            }
+            
+            .header {
+                padding: 0 15px !important;
+                height: auto !important;
+                flex-wrap: wrap;
+            }
+            
+            .page-title {
+                font-size: 28px !important;
+            }
+            
+            .navigation {
+                position: fixed !important;
+                bottom: 10px !important;
+                gap: 10px !important;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+            
+            .google-login-btn {
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+            
+            .form-cards-container {
+                flex-direction: column !important;
+            }
+            
+            .form-card {
+                width: 90% !important;
+                padding: 15px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="header">
+<div class="header-left">
+<div class="hotel-logo">
+<i class="fas fa-hotel"></i>
+</div>
+<div class="header-text">
+<div class="hotel-name">Golden Ring Hotel</div>
+<div class="hotel-subtitle">Front Desk Forms</div>
+</div>
+</div>
+<div class="header-right">
+<div class="header-note">
+<i class="fas fa-file-alt"></i>
+            Documentation System
+        </div>
+<div class="google-login-btn" id="googleLoginBtn">
+    <i class="fab fa-google"></i> Google
+</div>
+</div>
+</div>
+<div class="page-title">Front Desk Forms Showcase</div>
+<div class="subtitle">4 essential forms for efficient front desk operations</div>
+<div class="forms-container">
+<!-- Form 1: Guest Registration Form -->
+<div class="form-card">
+<div class="form-header">
+<div class="form-icon"><i class="fas fa-user-check"></i></div>
+<div class="form-title">Guest Registration</div>
+</div>
+<div class="form-description">Complete guest check-in documentation with personal details and room assignment.</div>
+<div class="form-fields">
+<div class="field-row">
+<div class="field-label">Name:</div>
+<input type="text" class="field-value" placeholder="Enter name">
+</div>
+<div class="field-row">
+<div class="field-label">ID/Passport:</div>
+<input type="text" class="field-value" placeholder="Enter ID/Passport">
+</div>
+<div class="field-row">
+<div class="field-label">Room:</div>
+<input type="text" class="field-value" placeholder="Enter room number">
+</div>
+<div class="field-row">
+<div class="field-label">Check-in:</div>
+<input type="text" class="field-value" placeholder="Enter check-in time">
+</div>
+</div>
+<div class="form-footer">
+<div class="form-status"><i class="fas fa-check-circle"></i> Required</div>
+<div class="form-priority">High</div>
+<button class="submit-button" type="button">Enviar</button>
+</div>
+</div>
+<!-- Form 2: Reservation Form -->
+<div class="form-card">
+<div class="form-header">
+<div class="form-icon"><i class="fas fa-calendar-alt"></i></div>
+<div class="form-title">Reservation Form</div>
+</div>
+<div class="form-description">Record booking details, guest preferences, and payment information.</div>
+<div class="form-fields">
+<div class="field-row">
+<div class="field-label">Booking ID:</div>
+<input type="text" class="field-value" placeholder="Enter booking ID">
+</div>
+<div class="field-row">
+<div class="field-label">Dates:</div>
+<input type="text" class="field-value" placeholder="Enter dates">
+</div>
+<div class="field-row">
+<div class="field-label">Guests:</div>
+<input type="text" class="field-value" placeholder="Enter number of guests">
+</div>
+<div class="field-row">
+<div class="field-label">Room Type:</div>
+<input type="text" class="field-value" placeholder="Enter room type">
+</div>
+</div>
+<div class="form-footer">
+<div class="form-status"><i class="fas fa-check-circle"></i> Required</div>
+<div class="form-priority">High</div>
+<button class="submit-button" type="button">Enviar</button>
+</div>
+</div>
+<!-- Form 3: Telephone Message Form -->
+<div class="form-card">
+<div class="form-header">
+<div class="form-icon"><i class="fas fa-phone-alt"></i></div>
+<div class="form-title">Telephone Message</div>
+</div>
+<div class="form-description">Record incoming calls and messages for guest notification.</div>
+<div class="form-fields">
+<div class="field-row">
+<div class="field-label">Date/Time:</div>
+<input type="text" class="field-value" placeholder="Enter date and time">
+</div>
+<div class="field-row">
+<div class="field-label">For:</div>
+<input type="text" class="field-value" placeholder="Enter recipient">
+</div>
+<div class="field-row">
+<div class="field-label">Caller:</div>
+<input type="text" class="field-value" placeholder="Enter caller name">
+</div>
+<div class="field-row">
+<div class="field-label">Message:</div>
+<textarea class="field-value" placeholder="Enter the message" style="height: 70px; resize: vertical;"></textarea>
+</div>
+</div>
+<div class="form-footer">
+<div class="form-status"><i class="fas fa-check-circle"></i> Required</div>
+<div class="form-priority">Medium</div>
+<button class="submit-button" type="button">Enviar</button>
+</div>
+</div>
+<!-- Form 4: Front Desk Logbook -->
+<div class="form-card">
+<div class="form-header">
+<div class="form-icon"><i class="fas fa-clipboard-list"></i></div>
+<div class="form-title">Front Desk Log</div>
+</div>
+<div class="form-description">Daily record of incidents, requests, and operational notes.</div>
+<div class="form-fields">
+<div class="field-row">
+<div class="field-label">Date:</div>
+<input type="text" class="field-value" placeholder="Enter date">
+</div>
+<div class="field-row">
+<div class="field-label">Room:</div>
+<input type="text" class="field-value" placeholder="Enter room number">
+</div>
+<div class="field-row">
+<div class="field-label">Issue:</div>
+<textarea class="field-value" placeholder="Describe issue" style="height: 70px; resize: vertical;"></textarea>
+</div>
+<div class="field-row">
+<div class="field-label">Action:</div>
+<textarea class="field-value" placeholder="Describe action taken" style="height: 70px; resize: vertical;"></textarea>
+</div>
+</div>
+<div class="form-footer">
+<div class="form-status"><i class="fas fa-check-circle"></i> Daily</div>
+<div class="form-priority">Medium</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="navigation">
+    <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="Untitled-7.html" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+    <a href="Untitled-9.html" class="nav-btn next-btn"><i class="fas fa-chevron-right"></i> Next</a>
+</div>
+<script>
+    // Google OAuth 2.0 Configuration
+    const GOOGLE_CLIENT_ID = '102417528500-13amc0qllu8jh0jgvi8npufb26u5jbvo.apps.googleusercontent.com';
+    const GOOGLE_SCOPES = 'profile email';
+    const LINKED_STORAGE_KEY = 'linkedGoogleAccounts';
+    const SUBMISSIONS_KEY = 'hotelFormSubmissions';
+    const ADMIN_EMAIL = 'jonathanmendez@ggtech.edu.bz';
+    
+    (function () {
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+
+        function getLinkedAccounts() {
+            const stored = localStorage.getItem(LINKED_STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveLinkedAccounts(accounts) {
+            localStorage.setItem(LINKED_STORAGE_KEY, JSON.stringify(accounts));
+        }
+
+        function getCurrentUser() {
+            const stored = localStorage.getItem('currentGoogleUser');
+            return stored ? JSON.parse(stored) : null;
+        }
+
+        function setCurrentUser(user) {
+            localStorage.setItem('currentGoogleUser', JSON.stringify(user));
+        }
+
+        function updateLoginButton() {
+            const currentUser = getCurrentUser();
+            
+            if (currentUser) {
+                googleLoginBtn.innerHTML = '<i class="fas fa-user"></i> ' + currentUser.name;
+                googleLoginBtn.classList.add('logged-in');
+                
+                // Agregar funcionalidad de logout al hacer click cuando está logueado
+                googleLoginBtn.onclick = function() {
+                    if (confirm('¿Cerrar sesión?')) {
+                        localStorage.removeItem('currentGoogleUser');
+                        updateLoginButton();
+                    }
+                };
+            } else {
+                googleLoginBtn.innerHTML = '<i class="fab fa-google"></i> Google';
+                googleLoginBtn.classList.remove('logged-in');
+                
+                googleLoginBtn.onclick = function() {
+                    // Simular popup de Google
+                    const googleAuthWindow = window.open(
+                        `https://accounts.google.com/signin?client_id=${GOOGLE_CLIENT_ID}&scope=${GOOGLE_SCOPES}`,
+                        'googleAuth',
+                        'width=600,height=700'
+                    );
+
+                    // Simulación: después de 2 segundos, cerrar ventana y autenticar
+                    setTimeout(function () {
+                        // Cerrar la ventana de Google automáticamente
+                        if (googleAuthWindow && !googleAuthWindow.closed) {
+                            googleAuthWindow.close();
+                        }
+
+                        // En una aplicación real, Google enviaría el token
+                        // Para esta demo, simulamos un usuario autenticado
+                        const mockUser = {
+                            name: 'Usuario Google',
+                            email: 'usuario@gmail.com',
+                            picture: 'https://via.placeholder.com/40'
+                        };
+
+                        // Aquí iría la validación real con Google OAuth
+                        // Simulamos que el usuario confirmó el acceso
+                        setCurrentUser(mockUser);
+                        const accounts = getLinkedAccounts();
+                        if (!accounts.includes(mockUser.email)) {
+                            accounts.push(mockUser.email);
+                            saveLinkedAccounts(accounts);
+                        }
+                        updateLoginButton();
+                        
+                        // Mostrar mensaje de éxito
+                        alert('¡Sesión iniciada exitosamente con Google!');
+                    }, 2000);
+                };
+            }
+        }
+
+        function saveFormSubmission(formName, values) {
+            const current = JSON.parse(localStorage.getItem(SUBMISSIONS_KEY) || '{}');
+            current[formName] = {
+                values,
+                date: new Date().toLocaleString()
+            };
+            localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(current));
+        }
+
+        function gatherFormData(card) {
+            const data = {};
+            card.querySelectorAll('.field-row').forEach(function (row) {
+                const label = row.querySelector('.field-label')?.textContent.trim() || 'Campo';
+                const input = row.querySelector('.field-value');
+                if (input) {
+                    data[label] = input.value.trim();
+                }
+            });
+            return data;
+        }
+
+        document.querySelectorAll('.form-card').forEach(function (card) {
+            const button = card.querySelector('.submit-button');
+            if (!button) return;
+
+            button.addEventListener('click', function () {
+                const formName = card.querySelector('.form-title')?.textContent.trim() || 'Formulario';
+                const values = gatherFormData(card);
+                saveFormSubmission(formName, values);
+                alert('Información enviada para "' + formName + '". Se ha guardado localmente.');
+            });
+        });
+
+        updateLoginButton();
+    })();
+</script>
+</body>
+</html>

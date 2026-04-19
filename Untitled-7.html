@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Service Standards - Golden Ring Hotel</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: #f8f9fa; overflow: auto; }
+        .slide-container { position: relative; width: 1280px; height: 720px; overflow: visible; background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%); }
+        
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 123, 255, 1);
+        }
+        
+        .prev-btn.disabled {
+            background: rgba(128, 128, 128, 0.5);
+            pointer-events: none;
+        }
+        
+        /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+        @media (max-width: 1280px) {
+            .slide-container {
+                width: 100%;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-container {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+            }
+            
+            .header {
+                padding: 0 15px !important;
+                height: auto !important;
+            }
+            
+            .page-title {
+                font-size: 28px !important;
+            }
+            
+            .navigation {
+                position: fixed !important;
+                bottom: 10px !important;
+                gap: 10px !important;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header background -->
+<div data-object="true" data-object-type="shape" style="position: absolute; top: 0; left: 0; width: 1280px; height: 80px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); z-index: 1;"></div>
+<!-- Logo icon -->
+<div data-object="true" data-object-type="icon" style="position: absolute; top: 15px; left: 40px; width: 50px; height: 50px; background: linear-gradient(135deg, #007bff, #0056b3); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; z-index: 10;">
+<i class="fas fa-hotel"></i>
+</div>
+<!-- Header text -->
+<div data-object="true" data-object-type="textbox" style="position: absolute; top: 15px; left: 105px; width: 400px; height: 55px; z-index: 10;">
+<p style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #2c3e50; margin: 0; line-height: 1.2;">Golden Ring Hotel</p>
+<p style="font-size: 14px; color: #7f8c8d; margin: 0;">Boutique Beach Resort in Placencia, Belize</p>
+</div>
+<!-- Date text -->
+<div data-object="true" data-object-type="textbox" style="position: absolute; top: 30px; left: 1080px; width: 160px; height: 20px; text-align: right; z-index: 10;">
+<p style="font-size: 14px; color: #7f8c8d; font-weight: 500;"><i class="fas fa-calendar-alt" style="margin-right: 5px;"></i>April 20-24, 2026</p>
+</div>
+<!-- Page title -->
+<div data-object="true" data-object-type="textbox" style="position: absolute; top: 110px; left: 0; width: 1280px; height: 60px; z-index: 10;">
+<p style="font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: #2c3e50; text-align: center; margin: 0;">Customer Service Standards</p>
+</div>
+<!-- Left Column Backgrounds -->
+<!-- Card 1 BG -->
+<div data-object="true" data-object-type="shape" style="position: absolute; top: 195px; left: 60px; width: 560px; height: 230px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border-left: 4px solid #007bff; z-index: 1;"></div>
+<!-- Card 1 Icon -->
+<div data-object="true" data-object-type="icon" style="position: absolute; top: 219px; left: 84px; width: 36px; height: 36px; background: rgba(0, 123, 255, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #007bff; font-size: 16px; z-index: 10;">
+<i class="fas fa-smile"></i>
+</div>
+<!-- Card 1 Content -->
+<div data-object="true" data-object-type="textbox" style="position: absolute; top: 223px; left: 132px; width: 464px; height: 180px; z-index: 10;">
+<p style="font-size: 20px; font-weight: 600; color: #2c3e50; margin-bottom: 15px;">Greeting Guests</p>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Smile and make eye contact immediately.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Use the guest's name respectfully when known.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Acknowledge waiting guests within 3 rings or promptly.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Maintain a warm, professional, and welcoming tone.</p>
+</div>
+</div>
+<!-- Card 2 BG -->
+<div data-object="true" data-object-type="shape" style="position: absolute; top: 450px; left: 60px; width: 560px; height: 230px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border-left: 4px solid #007bff; z-index: 1;"></div>
+<!-- Card 2 Icon -->
+<div data-object="true" data-object-type="icon" style="position: absolute; top: 474px; left: 84px; width: 36px; height: 36px; background: rgba(0, 123, 255, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #007bff; font-size: 16px; z-index: 10;">
+<i class="fas fa-phone-alt"></i>
+</div>
+<!-- Card 2 Content -->
+<div data-object="true" data-object-type="textbox" style="position: absolute; top: 478px; left: 132px; width: 464px; height: 180px; z-index: 10;">
+<p style="font-size: 20px; font-weight: 600; color: #2c3e50; margin-bottom: 15px;">Telephone Etiquette</p>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Identify the hotel and yourself clearly upon answering.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Verify guest details before proceeding.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Take accurate messages and deliver them promptly.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">End calls courteously and professionally.</p>
+</div>
+</div>
+<!-- Right Column Backgrounds -->
+<!-- Card 3 BG -->
+<div data-object="true" data-object-type="shape" style="position: absolute; top: 195px; left: 660px; width: 560px; height: 230px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border-left: 4px solid #007bff; z-index: 1;"></div>
+<!-- Card 3 Icon -->
+<div data-object="true" data-object-type="icon" style="position: absolute; top: 219px; left: 684px; width: 36px; height: 36px; background: rgba(0, 123, 255, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #007bff; font-size: 16px; z-index: 10;">
+<i class="fas fa-user-tie"></i>
+</div>
+<!-- Card 3 Content -->
+<div data-object="true" data-object-type="textbox" style="position: absolute; top: 223px; left: 732px; width: 464px; height: 180px; z-index: 10;">
+<p style="font-size: 20px; font-weight: 600; color: #2c3e50; margin-bottom: 15px;">Professional Appearance</p>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Wear a clean, ironed uniform at all times.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Ensure name tag is visible and correctly positioned.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Maintain impeccable personal hygiene and neat hair.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Adopt an open body language and upright posture.</p>
+</div>
+</div>
+<!-- Card 4 BG -->
+<div data-object="true" data-object-type="shape" style="position: absolute; top: 450px; left: 660px; width: 560px; height: 230px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border-left: 4px solid #007bff; z-index: 1;"></div>
+<!-- Card 4 Icon -->
+<div data-object="true" data-object-type="icon" style="position: absolute; top: 474px; left: 684px; width: 36px; height: 36px; background: rgba(0, 123, 255, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #007bff; font-size: 16px; z-index: 10;">
+<i class="fas fa-hands-helping"></i>
+</div>
+<!-- Card 4 Content -->
+<div data-object="true" data-object-type="textbox" style="position: absolute; top: 478px; left: 732px; width: 464px; height: 180px; z-index: 10;">
+<p style="font-size: 20px; font-weight: 600; color: #2c3e50; margin-bottom: 15px;">Handling Difficult Guests</p>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Listen actively without interrupting the guest.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Show empathy and offer a sincere apology.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Propose clear, actionable solutions immediately.</p>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px;">
+<i class="fas fa-check" style="color: #007bff; font-size: 12px; margin-top: 4px;"></i>
+<p style="font-size: 15px; color: #4a5568; line-height: 1.4;">Escalate to management if needed and document.</p>
+</div>
+</div>
+</div>
+
+<div class="navigation">
+    <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="Untitled-6.html" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+    <a href="Untitled-8.html" class="nav-btn next-btn"><i class="fas fa-chevron-right"></i> Next</a>
+</div>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conclusion - Golden Ring Hotel</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            overflow: auto;
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            overflow: visible;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+        }
+        
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 10;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .hotel-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .hotel-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .hotel-subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin: 0;
+        }
+        
+        .page-title {
+            position: absolute;
+            top: 95px;
+            left: 0;
+            width: 100%;
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            z-index: 5;
+        }
+        
+        .content-grid {
+            position: absolute;
+            top: 170px;
+            left: 40px;
+            width: 1200px;
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 5;
+        }
+        
+        .top-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            height: 200px;
+        }
+        
+        .bottom-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            height: 140px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #007bff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 123, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #007bff;
+            font-size: 14px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .card-content {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        .key-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .key-point {
+            background: rgba(0, 123, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #007bff;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .key-point i {
+            margin-right: 6px;
+            font-size: 12px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .closing-box {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 12px;
+            padding: 24px 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+        
+        .closing-text {
+            flex: 1;
+        }
+        
+        .closing-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .closing-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+        }
+        
+        .closing-icon {
+            font-size: 58px;
+            color: rgba(255, 255, 255, 0.2);
+            margin-left: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 123, 255, 1);
+        }
+        
+        .prev-btn.disabled {
+            background: rgba(128, 128, 128, 0.5);
+            pointer-events: none;
+        }
+        
+        /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+        @media (max-width: 1280px) {
+            .slide-container {
+                width: 100%;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-container {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+            }
+            
+            .content-wrapper {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                padding: 20px 10px;
+            }
+            
+            .hotel-name {
+                font-size: 32px !important;
+            }
+            
+            .hotel-tagline {
+                font-size: 14px !important;
+            }
+            
+            .navigation {
+                position: fixed !important;
+                bottom: 10px !important;
+                gap: 10px !important;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="header">
+<div class="header-left">
+<div class="hotel-logo">
+<i class="fas fa-hotel"></i>
+</div>
+<div class="header-text">
+<div class="hotel-name">Golden Ring Hotel</div>
+<div class="hotel-subtitle">Boutique Beach Resort in Placencia, Belize</div>
+</div>
+</div>
+<div class="header-right" style="margin-left: auto;">
+<div style="font-size: 14px; color: #7f8c8d; font-weight: 500;">
+<i class="fas fa-calendar-alt" style="margin-right: 5px;"></i>
+                April 20-24, 2026
+            </div>
+</div>
+</div>
+<div class="page-title">Conclusion &amp; Key Takeaways</div>
+<div class="content-grid">
+<div class="top-row">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-check-circle"></i>
+</div>
+<div class="card-title">Hotel Concept Excellence</div>
+</div>
+<div class="card-content">
+<p style="margin-bottom: 8px;">Successfully established as a boutique beach resort with personalized service and tranquil Caribbean atmosphere.</p>
+<div class="key-points">
+<span class="key-point"><i class="fas fa-star"></i>24 rooms</span>
+<span class="key-point"><i class="fas fa-users"></i>Family-friendly</span>
+<span class="key-point"><i class="fas fa-heart"></i>Personalized service</span>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-cogs"></i>
+</div>
+<div class="card-title">Efficient Front Desk Structure</div>
+</div>
+<div class="card-content">
+<p style="margin-bottom: 8px;">Well-organized department with clear hierarchy and defined roles for optimal guest service.</p>
+<div class="key-points">
+<span class="key-point"><i class="fas fa-sitemap"></i>6 positions</span>
+<span class="key-point"><i class="fas fa-clock"></i>24/7 coverage</span>
+<span class="key-point"><i class="fas fa-user-check"></i>Professional staff</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-row">
+<div class="stat-card">
+<div class="stat-number">98%</div>
+<div class="stat-label">Guest Satisfaction</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">99%</div>
+<div class="stat-label">Reservation Accuracy</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">95%</div>
+<div class="stat-label">Problem Resolution</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">4.8</div>
+<div class="stat-label">Service Rating</div>
+</div>
+</div>
+<div class="closing-box">
+<div class="closing-text">
+<div class="closing-title">
+<i class="fas fa-thumbs-up"></i>
+                    Thank You for Your Attention
+                </div>
+<div class="closing-desc">
+                    Golden Ring Hotel is committed to delivering exceptional hospitality through efficient front desk operations, professional service standards, and comprehensive safety procedures. We look forward to welcoming guests to our boutique beach resort in Placencia, Belize.
+                </div>
+</div>
+<div class="closing-icon">
+<i class="fas fa-hotel"></i>
+</div>
+</div>
+</div>
+</div>
+
+<div class="navigation">
+    <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="Untitled-9.html" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+    <a href="#" class="nav-btn next-btn disabled"><i class="fas fa-chevron-right"></i> Next</a>
+</div>

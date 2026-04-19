@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hotel Overview - Golden Ring Hotel</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            overflow: auto;
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 1280px;
+            min-height: 820px;
+            overflow: visible;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+        }
+        
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 10;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .hotel-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .hotel-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .hotel-subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin: 0;
+        }
+        
+        .page-title {
+            position: absolute;
+            top: 95px;
+            left: 0;
+            width: 100%;
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            z-index: 5;
+        }
+        
+        .content-grid {
+            position: absolute;
+            top: 170px;
+            left: 40px;
+            width: 1200px;
+            height: 510px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            z-index: 5;
+        }
+        
+        .left-column, .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #007bff;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 123, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #007bff;
+            font-size: 16px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .card-content {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .bullet-icon {
+            color: #007bff;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 12px 5px;
+            background: rgba(0, 123, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 2px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .mission-box {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 12px;
+            padding: 24px;
+            color: white;
+            flex-grow: 1800;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box; size: 250px 150px;
+        }
+        
+        .mission-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mission-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+        }
+        
+        .amenity-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        .amenity-tag {
+            background: rgba(0, 123, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #007bff;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 123, 255, 1);
+        }
+        
+        .prev-btn.disabled {
+            background: rgba(128, 128, 128, 0.5);
+            pointer-events: none;
+        }
+        
+        /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+        @media (max-width: 1280px) {
+            .slide-container {
+                width: 100%;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-container {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+            }
+            
+            .header {
+                padding: 0 15px !important;
+                height: auto !important;
+                flex-wrap: wrap;
+            }
+            
+            .hotel-name {
+                font-size: 28px !important;
+            }
+            
+            .hotel-subtitle {
+                font-size: 12px !important;
+            }
+            
+            .navigation {
+                position: fixed !important;
+                bottom: 10px !important;
+                gap: 10px !important;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px !important;
+                font-size: 11px !important;
+            }
+            
+            .page-title {
+                font-size: 28px !important;
+            }
+            
+            .content-section {
+                padding: 15px !important;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="header">
+<div class="header-left">
+<div class="hotel-logo">
+<i class="fas fa-hotel"></i>
+</div>
+<div class="header-text">
+<div class="hotel-name">Golden Ring Hotel</div>
+<div class="hotel-subtitle">Boutique Beach Resort in Placencia, Belize</div>
+</div>
+</div>
+<div class="header-right" style="margin-left: auto;">
+<div style="font-size: 14px; color: #7f8c8d; font-weight: 500;">
+<i class="fas fa-calendar-alt" style="margin-right: 5px;"></i>
+                April 20-24, 2026
+            </div>
+</div>
+</div>
+<div class="page-title">Hotel Overview &amp; Key Information</div>
+<div class="content-grid">
+<div class="left-column">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-info-circle"></i>
+</div>
+<div class="card-title">Hotel Concept</div>
+</div>
+<div class="card-content">
+<p style="margin-bottom: 12px;">A boutique beach resort delivering personalized service and tranquil Caribbean vibes in an intimate setting with 24 rooms.</p>
+<div class="stat-grid">
+<div class="stat-item">
+<div class="stat-number">24</div>
+<div class="stat-label">Rooms</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">4.5</div>
+<div class="stat-label">Star Rating</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">98%</div>
+<div class="stat-label">Satisfaction</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-map-marker-alt"></i>
+</div>
+<div class="card-title">Location &amp; Accessibility</div>
+</div>
+<div class="card-content">
+<ul class="bullet-list">
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Beachfront location in Placencia Village</span>
+</li>
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Easy access to reef and jungle adventures</span>
+</li>
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>15 minutes from Placencia Airport</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-users"></i>
+</div>
+<div class="card-title">Target Guests</div>
+</div>
+<div class="card-content">
+<ul class="bullet-list">
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Families seeking safe beachfront relaxation</span>
+</li>
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Leisure tourists exploring reef &amp; jungle</span>
+</li>
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Couples on romantic getaways</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="right-column">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-star"></i>
+</div>
+<div class="card-title">Key Differentiators</div>
+</div>
+<div class="card-content">
+<ul class="bullet-list">
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Small-scale attention with personalized service</span>
+</li>
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Local cultural touches and curated experiences</span>
+</li>
+<li class="bullet-item">
+<i class="fas fa-check bullet-icon"></i>
+<span>Intimate setting with higher service standards</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-concierge-bell"></i>
+</div>
+<div class="card-title">Amenities</div>
+</div>
+<div class="card-content">
+<div class="amenity-tags">
+<span class="amenity-tag"><i class="fas fa-swimming-pool" style="margin-right: 7px;"></i>Pool</span>
+<span class="amenity-tag"><i class="fas fa-wifi" style="margin-right: 7px;"></i>Wi-Fi</span>
+<span class="amenity-tag"><i class="fas fa-umbrella-beach" style="margin-right: 7px;"></i>Beach Access</span>
+<span class="amenity-tag"><i class="fas fa-utensils" style="margin-right: 7px;"></i>Restaurant</span>
+<span class="amenity-tag"><i class="fas fa-spa" style="margin-right: 7px;"></i>Spa</span>
+</div>
+</div>
+</div>
+<div class="mission-box">
+<div class="mission-title">
+<i class="fas fa-bullseye"></i>
+                    Mission Statement
+                </div>
+<div class="mission-text">
+                    Create memorable, seamless stays through warm service and operational excellence, ensuring every guest feels valued and experiences the true beauty of Placencia.
+                </div>
+</div>
+</div>
+</div>
+</div>
+    
+    <div class="navigation">
+        <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="Untitled-1.html" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+        <a href="Untitled-3.html" class="nav-btn next-btn"><i class="fas fa-chevron-right"></i> Next</a>
+    </div>

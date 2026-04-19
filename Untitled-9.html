@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Safety and Security Procedures - Golden Ring Hotel</title>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Montserrat', sans-serif;
+        background-color: #f8f9fa;
+        overflow: auto;
+    }
+    
+    .slide-container {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: visible;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+    }
+    
+    .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+        z-index: 10;
+    }
+    
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .hotel-logo {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #dc3545, #c82333);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+    }
+    
+    .hotel-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+    
+    .hotel-subtitle {
+        font-size: 14px;
+        color: #7f8c8d;
+        margin: 0;
+    }
+    
+    .page-title {
+        position: absolute;
+        top: 95px;
+        left: 0;
+        width: 1280px;
+        font-family: 'Playfair Display', serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: #2c3e50;
+        text-align: center;
+        z-index: 5;
+    }
+    
+    .subtitle {
+        position: absolute;
+        top: 145px;
+        left: 0;
+        width: 1280px;
+        text-align: center;
+        font-size: 16px;
+        color: #7f8c8d;
+        z-index: 5;
+    }
+    
+    .content-grid {
+        position: absolute;
+        top: 190px;
+        left: 40px;
+        width: 1200px;
+        height: 505px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        z-index: 5;
+    }
+    
+    .safety-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 2px solid #e0e0e0;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(220, 53, 69, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #dc3545;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+    
+    .card-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+        flex: 1;
+    }
+    
+    .card-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+        color: #4a5568;
+        line-height: 1.5;
+    }
+    
+    .step-icon {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 4px;
+        flex-shrink: 0;
+    }
+    
+    .step-text {
+        flex: 1;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: auto;
+        align-self: flex-start;
+    }
+    
+    .status-urgent {
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+    }
+    
+    .status-warning {
+        background: rgba(255, 193, 7, 0.1);
+        color: #856404;
+    }
+    
+    .status-info {
+        background: rgba(0, 123, 255, 0.1);
+        color: #0056b3;
+    }
+    
+    .emergency-box {
+        background: linear-gradient(135deg, #dc3545, #c82333);
+        border-radius: 12px;
+        padding: 24px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    
+    .emergency-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .emergency-text {
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 20px;
+    }
+    
+    .emergency-number {
+        font-size: 26px;
+        font-weight: 700;
+        margin-top: auto;
+        padding-top: 15px;
+    }
+    
+    .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 5px;
+    }
+    
+    .icon-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .icon-small {
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+    
+    .navigation {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        z-index: 1000;
+    }
+    
+    .nav-btn {
+        background: rgba(0, 123, 255, 0.9);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.3s;
+    }
+    
+    .nav-btn:hover {
+        background: rgba(0, 123, 255, 1);
+    }
+    
+    .prev-btn.disabled {
+        background: rgba(128, 128, 128, 0.5);
+        pointer-events: none;
+    }
+    
+    /* ===== RESPONSIVE DESIGN - TABLET & MOBILE ===== */
+    @media (max-width: 1280px) {
+        .slide-container {
+            width: 100%;
+            margin: 0;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .slide-container {
+            width: 100%;
+            min-height: auto;
+            margin: 0;
+        }
+        
+        .header {
+            padding: 0 15px !important;
+            height: auto !important;
+        }
+        
+        .page-title {
+            font-size: 28px !important;
+        }
+        
+        .navigation {
+            position: fixed !important;
+            bottom: 10px !important;
+            gap: 10px !important;
+        }
+        
+        .nav-btn {
+            padding: 8px 12px !important;
+            font-size: 11px !important;
+        }
+        
+        .safety-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="header">
+<div class="header-left">
+<div class="hotel-logo">
+<i class="fas fa-shield-alt"></i>
+</div>
+<div class="header-text">
+<div class="hotel-name">Golden Ring Hotel</div>
+<div class="hotel-subtitle">Safety &amp; Security Procedures</div>
+</div>
+</div>
+<div style="margin-left: auto; font-size: 14px; color: #7f8c8d; font-weight: 500;">
+<i class="fas fa-calendar-alt" style="margin-right: 5px;"></i>
+            April 20-24, 2026
+        </div>
+</div>
+<div class="page-title">Safety and Security Procedures</div>
+<div class="subtitle">Comprehensive protocols for guest safety and information protection</div>
+<div class="content-grid">
+<!-- Card 1: Lost Room Keys -->
+<div class="safety-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-key"></i>
+</div>
+<div class="card-title">Lost Room Keys</div>
+</div>
+<div class="card-content">
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Verify guest identity before issuing replacement</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Deactivate missing key immediately</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Issue new key and update system</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Log incident in security logbook</div>
+</div>
+<div class="status-badge status-urgent">High Priority</div>
+</div>
+</div>
+<!-- Card 2: Suspicious Behavior -->
+<div class="safety-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-eye"></i>
+</div>
+<div class="card-title">Suspicious Behavior</div>
+</div>
+<div class="card-content">
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Observe without confrontation</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Report to manager/security</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Document details (time, location, description)</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Monitor situation discreetly</div>
+</div>
+<div class="status-badge status-warning">Medium Priority</div>
+</div>
+</div>
+<!-- Card 3: Emergencies -->
+<div class="safety-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-exclamation-triangle"></i>
+</div>
+<div class="card-title">Emergencies</div>
+</div>
+<div class="card-content">
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Activate emergency plan</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Contact emergency services (911)</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Guide guests to safe areas</div>
+</div>
+<div class="step-item">
+<i class="fas fa-check step-icon"></i>
+<div class="step-text">Keep emergency contacts accessible</div>
+</div>
+<div class="status-badge status-urgent">Critical Priority</div>
+</div>
+</div>
+<!-- Card 4: Guest Information Protection -->
+<div class="emergency-box">
+<div class="emergency-title">
+<i class="fas fa-lock"></i>
+                    Guest Information Protection
+                </div>
+<div class="emergency-text">
+                    Protect guest privacy by never sharing room numbers, personal details, or travel plans with unauthorized persons. All documents must be stored securely.
+                </div>
+<div class="icon-grid">
+<div class="icon-item">
+<div class="icon-small"><i class="fas fa-user-lock"></i></div>
+<span>Secure storage</span>
+</div>
+<div class="icon-item">
+<div class="icon-small"><i class="fas fa-password"></i></div>
+<span>Access control</span>
+</div>
+<div class="icon-item">
+<div class="icon-small"><i class="fas fa-file-shield"></i></div>
+<span>Data encryption</span>
+</div>
+<div class="icon-item">
+<div class="icon-small"><i class="fas fa-shield-alt"></i></div>
+<span>Privacy policy</span>
+</div>
+</div>
+<div class="emergency-number">24/7 Security: +501-6658550</div>
+</div>
+</div>
+</div>
+
+<div class="navigation">
+    <a href="index.html" class="nav-btn home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="Untitled-8.html" class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i> Previous</a>
+    <a href="Untitled-10.html" class="nav-btn next-btn"><i class="fas fa-chevron-right"></i> Next</a>
+</div>
